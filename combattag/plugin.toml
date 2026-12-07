@@ -1,0 +1,44 @@
+# beichen-combattag — PvP combat tagger with live HUD, restrictions, and logout punishment.
+# Config: plugins/combattag/config.yml
+
+[[command]]
+name = "combattag"
+sub = [
+  { path = "status", args = [{ name = "player", type = "word" }] },
+  { path = "tag", args = [{ name = "player", type = "word" }, { name = "seconds", type = "integer", min = 1, max = 600 }] },
+  { path = "untag", args = [{ name = "player", type = "word" }] },
+  { path = "reload" },
+]
+
+[[command]]
+name = "ct"
+sub = [
+  { path = "status", args = [{ name = "player", type = "word" }] },
+  { path = "tag", args = [{ name = "player", type = "word" }, { name = "seconds", type = "integer", min = 1, max = 600 }] },
+  { path = "untag", args = [{ name = "player", type = "word" }] },
+  { path = "reload" },
+]
+
+[command-permissions]
+"combattag" = "combattag.status"
+"combattag status" = "combattag.status"
+"combattag tag" = ["combattag.admin", "combattag.tag"]
+"combattag untag" = ["combattag.admin", "combattag.untag"]
+"combattag reload" = ["combattag.admin", "combattag.reload"]
+"ct" = "combattag.status"
+"ct status" = "combattag.status"
+"ct tag" = ["combattag.admin", "combattag.tag"]
+"ct untag" = ["combattag.admin", "combattag.untag"]
+"ct reload" = ["combattag.admin", "combattag.reload"]
+
+[permissions]
+"combattag.status" = "true"
+"combattag.bypass" = "false"
+"combattag.admin" = "op"
+"combattag.tag" = "op"
+"combattag.untag" = "op"
+"combattag.reload" = "op"
+
+[limits]
+memory_mib = 32
+call_budget_ms = 25

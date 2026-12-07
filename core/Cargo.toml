@@ -1,0 +1,11 @@
+[package]
+name = "combattag-core"
+description = "Pure-Rust combat tag timer, restriction evaluator, HUD diffing, and logout punishment engine for beichen-combattag."
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+publish.workspace = true
+
+[dependencies]
+serde.workspace = true
+serde_yaml.workspace = true

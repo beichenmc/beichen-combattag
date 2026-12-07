@@ -1,0 +1,18 @@
+[package]
+name = "combattag"
+description = "Independent Rust/WASM PvP combat tagger plugin for BeichenMC."
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+publish.workspace = true
+
+[lib]
+crate-type = ["cdylib"]
+
+[dependencies]
+beichen-plugin-bindings.workspace = true
+beichen-plugin-fmt.workspace = true
+combattag-core = { path = "../core" }
+parking_lot.workspace = true
+serde.workspace = true
+serde_yaml.workspace = true
