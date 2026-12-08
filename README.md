@@ -2,7 +2,7 @@
 
 Independent Rust/WASM PvP combat tagger plugin for BeichenMC with CombatLogX-compatible tagging, live countdown HUD, combat restrictions, and logout punishment.
 
-Target runtime: **BeichenMC `v0.2.0-mc26.3`** (`beichenmc:plugin@0.14.0` / `wasm32-wasip2`).
+Target runtime: **BeichenMC `v0.3.0-mc26.4`** (`beichenmc:plugin@0.14.0` / `wasm32-wasip2`).
 
 ## Features
 
