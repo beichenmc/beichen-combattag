@@ -1,45 +1,31 @@
-# beichen-combattag
+# Beichen CombatTag
 
-Independent Rust/WASM PvP combat tagger plugin for BeichenMC with CombatLogX-compatible tagging, live countdown HUD, combat restrictions, and logout punishment.
+Native Blood PvP combat tagging plugin for BeichenMC tracking combat timers across damage, death, and disconnects.
 
-Target runtime: **BeichenMC `v0.3.0-mc26.4`** (`beichenmc:plugin@0.14.0` / `wasm32-wasip2`).
+**v1.0.0-alpha.1 · BeichenMC v1.0.0-alpha.1 · Linux x86_64 · MIT**
 
-## Features
+Tags players involved in PvP damage for a configurable duration, clears tags on death or expiry, and handles combat disconnects via plugin lifecycle hooks.
 
-- **Configurable Combat Tagging**: PvP and optional mob combat tagging, configurable duration (default 15s), bypass permission (`combattag.bypass`), disabled worlds, and creative/spectator filtering.
-- **Live Diffed Countdown HUD**: Actionbar and/or Bossbar countdown refreshed at 1 Hz only when remaining seconds change. When 0 players are tagged, the scheduler task cancels and `PlayerCommandPreprocess`/`PlayerInteract` listeners mute automatically (0.000 ms/tick when idle).
-- **Combat Restrictions**: configurable blocked or whitelisted commands (`/spawn`, `/home`, `/tpa`, `/warp`, etc.), flight disable on tag, optional firework-elytra boost blocking, trident riptide blocking, and enderpearl cooldown enforcement.
-- **Logout Punishment**: `kill` (instant death + broadcast), `commands` (console commands with `{player}` / `{attacker}`), `keep-tag` (resumes remaining combat timer on rejoin), or `none`.
+Commands: `/combattag` (`/ct`) with `status [player]`, `tag <player> [seconds]`, `untag <player>`, `reload`, and `help`.
 
-## Commands & Permissions
+Native package: `xb_combattag` (live-reloadable, `caps: []`).
 
-| Command | Permission | Description |
-|---|---|---|
-| `/combattag status [player]` / `/ct status` | `combattag.status` | Check combat tag status |
-| `/combattag tag <player> [seconds]` / `/ct tag` | `combattag.tag` / `combattag.admin` | Manually tag a player |
-| `/combattag untag <player>` / `/ct untag` | `combattag.untag` / `combattag.admin` | Remove a player's combat tag |
-| `/combattag reload` / `/ct reload` | `combattag.reload` / `combattag.admin` | Reload `plugins/combattag/config.yml` |
-| *(bypass)* | `combattag.bypass` | Exempt player from being combat-tagged |
+## Install
 
-## Build & Test
+Download `xb_combattag.so` and `SHA256SUMS` from the [alpha release](https://github.com/beichenmc/beichen-combattag/releases/tag/v1.0.0-alpha.1). Run `sha256sum -c SHA256SUMS` in the download directory. With the server stopped, copy the verified libraries into `plugins/` and start BeichenMC with `--plugin-dir ./plugins`. Replace files with the same names rather than loading duplicate copies.
 
-```bash
-rustup target add wasm32-wasip2
-cargo build --release -p combattag --target wasm32-wasip2
+Native plugins run in the server process. Only load trusted code. Back up your data and test in a separate server directory before migrating; this alpha does not guarantee feature or data compatibility with [Rust/WASM v0.5](https://github.com/beichenmc/beichen-combattag/tree/rust-v0.5).
+
+## Build and test
+
+Install [Blood 0.0.23](https://github.com/anomalyco/blood/releases/tag/v0.0.23), Clang 16+ and GNU binutils. From the repository root:
+
+```sh
+./build.sh
 ```
 
-Output component: `target/wasm32-wasip2/release/combattag.wasm` (deploy alongside `combattag/plugin.toml` as `combattag.toml`).
-
-### Host unit tests (`combattag-core`)
-
-```bash
-cargo test --target x86_64-pc-windows-gnu -p combattag-core
-```
+This checks and tests the workspace, then writes the native libraries and checksums to `dist/`. The [BeichenMC SDK snapshot](https://github.com/beichenmc/beichenmc/tree/e2c9d90a37ef1d018fd225722fb59e318aa90fee/pkg/xb_api) is included in `vendor/` with `xb_math`. No engine checkout or Rust toolchain is required.
 
 ## Interoperability Notice
 
-This is an independent Rust implementation built for BeichenMC. No upstream source code is copied or bundled. Not affiliated with or endorsed by CombatLogX or its authors.
-
-## License
-
-MIT License (see `LICENSE`).
+This is an independent Blood implementation for BeichenMC. No third-party plugin source is bundled. Command and protocol names identify compatibility only; no affiliation or endorsement is implied.
